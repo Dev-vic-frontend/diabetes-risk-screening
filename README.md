@@ -20,7 +20,7 @@ Held-out test ROC-AUC (logistic regression): 0.813. With the tuned threshold (0.
 ![Feature importance](feature_importance.png)
 
 ## The website
-The `web/` folder is a dependency-free static site: a gauge, a unit toggle (mg/dL / mmol/L), input validation, dark mode, and a "what drove this score" breakdown computed from the logistic-regression coefficients. Everything runs in the browser; no data is sent anywhere. The JavaScript reproduces scikit-learn's predictions to within 1e-15 on all 768 rows.
+The `web/` folder is a dependency-free static site with two pages: a landing page (`index.html`) and the form page (`check.html`, served at `/check`). It has a gauge, a unit toggle (mg/dL / mmol/L), input validation, dark mode, and a "what drove this score" breakdown computed from the logistic-regression coefficients. Everything runs in the browser; no data is sent anywhere. The JavaScript reproduces scikit-learn's predictions to within 1e-15 on all 768 rows.
 
 ## Limitations
 Trained only on women aged 21+ of Pima heritage, on a small dataset. Results may not generalize to other groups. The screening cutoff is deliberately low, so about half of flagged people are false alarms. The score is not a probability of having diabetes.
