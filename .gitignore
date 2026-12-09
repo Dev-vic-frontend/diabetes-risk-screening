@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env*
+.vercel/
+web/.vercel/
+web/.env.local
+.claude/

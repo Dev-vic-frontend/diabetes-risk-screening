@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes Risk Screening: a free, private machine-learning demo</title>
+<meta name="description" content="Get an educational machine-learning risk score for diabetes and see, in plain language, which measurements drove it. Runs entirely in your browser; nothing is stored or sent.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diabetes Risk Screening">
+<meta property="og:description" content="A free, private machine-learning demo that shows which measurements drive a diabetes risk score. Educational, not a diagnosis.">
+<meta property="og:image" content="https://diabetes-risk-screening.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 9 10.500 9 16a9 9 0 0 1-18 0C7 13.500 12 9 16 3z" fill="currentColor"/></svg> Diabetes Risk Screening</a>
+    <nav class="top-actions" aria-label="Main">
+      <a class="navlink" href="#how">How it works</a>
+      <a class="navlink" href="#about">About</a>
+      <a class="btn btn-sm" href="check.html">Check</a>
+      <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap landing-hero">
+    <div class="hero-text">
+      <p class="eyebrow">Free · Private · Educational</p>
+      <h1>Understand your diabetes risk in under a minute</h1>
+      <p class="lead">Answer a few questions and a machine-learning model, trained on 768 patient records, gives you a risk score. More importantly, it shows which of your measurements pushed that score up or down.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg" href="check.html">Check my risk <span aria-hidden="true">&rarr;</span></a>
+        <a class="link-quiet" href="#how">How does it work?</a>
+      </div>
+      <ul class="pills">
+        <li>🔒 Runs in your browser</li>
+        <li>🎓 Educational demo</li>
+        <li>⚕️ Not a diagnosis</li>
+      </ul>
+    </div>
+
+    <div class="hero-art card" aria-hidden="true">
+      <p class="art-tag">Example result</p>
+      <svg viewBox="-24 0 248 118">
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--info-soft)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M20 100 A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="var(--up)" stroke-width="16" stroke-linecap="round" stroke-dasharray="62 100"/>
+        <text x="100" y="94" font-size="30" font-weight="800" text-anchor="middle" fill="var(--ink)">62%</text>
+      </svg>
+      <div class="art-bars">
+        <div><span>Glucose</span><div class="bar"><i class="up" style="width:44%"></i></div></div>
+        <div><span>BMI</span><div class="bar"><i class="up" style="width:22%"></i></div></div>
+        <div><span>Age</span><div class="bar"><i class="down" style="width:12%"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <h2 class="section-title">How it works</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Enter a few measurements</h3><p>Glucose, BMI, age and pregnancies are needed. Blood pressure, insulin, skin fold and family history are optional.</p></li>
+      <li><span class="num">2</span><h3>Get a score</h3><p>A logistic-regression model compares you with the patterns it learned from the training data and returns a score on a gauge.</p></li>
+      <li><span class="num">3</span><h3>See what drove it</h3><p>A simple chart shows which inputs raised or lowered your score, so the result is explained, not a black box.</p></li>
+    </ol>
+    <div class="center"><a class="btn btn-lg" href="check.html">Check my risk <span aria-hidden="true">&rarr;</span></a></div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="card about">
+      <h2>About this model</h2>
+      <div class="stats">
+        <div><b>768</b><span>patient records</span></div>
+        <div><b>0.81</b><span>test ROC-AUC</span></div>
+        <div><b>98%</b><span>of diabetic cases flagged (test set, only 54 cases)</span></div>
+        <div><b>~50%</b><span>of flags are false alarms</span></div>
+      </div>
+      <p>It is a logistic regression trained on the Pima Indians Diabetes dataset: women aged 21 and older of Pima heritage from Arizona. It learned how glucose, BMI, age, pregnancies and family history relate to a diabetes diagnosis in that group.</p>
+      <h3>Limits you should know</h3>
+      <ul>
+        <li><strong>Narrow population.</strong> Results may not carry over to men, younger people, or other ethnic groups.</li>
+        <li><strong>Small dataset.</strong> 768 rows is enough to learn from, not enough for clinical use.</li>
+        <li><strong>Screening cutoff.</strong> The cutoff is set low (a score of 19%) to catch nearly everyone with diabetes, so many flagged people are healthy.</li>
+        <li><strong>A score is not a probability.</strong> It is not the chance that you have diabetes. Only a clinician's blood test can tell.</li>
+      </ul>
+      <p class="muted small"><strong>Privacy:</strong> everything is calculated in your browser. Nothing you type is sent, stored or tracked. The only thing saved is your light/dark theme choice.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="cta-band">
+      <h2>Ready to try it?</h2>
+      <p>It takes under a minute and nothing leaves your device.</p>
+      <a class="btn btn-lg btn-light" href="check.html">Check my risk <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Educational project. Not medical advice, not a diagnosis, and not a substitute for a clinician. Dataset: Pima Indians Diabetes (NIDDK / UCI).</p>
+</footer>
+</body>
+</html>
