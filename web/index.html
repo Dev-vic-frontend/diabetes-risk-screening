@@ -23,6 +23,7 @@
     <nav class="top-actions" aria-label="Main">
       <a class="navlink" href="#how">How it works</a>
       <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="model.html">Model</a>
       <a class="btn btn-sm" href="check.html">Check</a>
       <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
@@ -73,6 +74,16 @@
     <div class="center"><a class="btn btn-lg" href="check.html">Check my risk <span aria-hidden="true">&rarr;</span></a></div>
   </section>
 
+  <section class="wrap section" id="features">
+    <h2 class="section-title">More than a number</h2>
+    <ol class="steps">
+      <li><span class="num">⚖️</span><h3>People like you</h3><p>See how many people with a similar score actually had diabetes in the data, instead of a bare percentage.</p></li>
+      <li><span class="num">🎚️</span><h3>"What if" sliders</h3><p>Move glucose, BMI or age and watch the score react, to understand what the model pays attention to.</p></li>
+      <li><span class="num">🖨️</span><h3>Printable summary</h3><p>Save a one-page summary as a PDF to take to a clinician. It never leaves your device.</p></li>
+    </ol>
+    <p class="center"><a class="link-quiet" href="model.html">See how good the model really is &rarr;</a></p>
+  </section>
+
   <section class="wrap section" id="about">
     <div class="card about">
       <h2>About this model</h2>
@@ -87,7 +98,7 @@
       <ul>
         <li><strong>Narrow population.</strong> Results may not carry over to men, younger people, or other ethnic groups.</li>
         <li><strong>Small dataset.</strong> 768 rows is enough to learn from, not enough for clinical use.</li>
-        <li><strong>Screening cutoff.</strong> The cutoff is set low (a score of 19%) to catch nearly everyone with diabetes, so many flagged people are healthy.</li>
+        <li><strong>Screening cutoff.</strong> The cutoff is set low (a score of 19%) to catch nearly everyone with diabetes, so many flagged people are healthy. In the training data about 3 in 4 people scored above it (<a href="model.html">see the trade-off</a>).</li>
         <li><strong>A score is not a probability.</strong> It is not the chance that you have diabetes. Only a clinician's blood test can tell.</li>
       </ul>
       <p class="muted small"><strong>Privacy:</strong> everything is calculated in your browser. Nothing you type is sent, stored or tracked. The only thing saved is your light/dark theme choice.</p>
@@ -104,6 +115,7 @@
 </main>
 
 <footer class="wrap foot">
+  <p><a href="check.html">Check my risk</a> · <a href="model.html">How good is the model?</a></p>
   <p>Educational project. Not medical advice, not a diagnosis, and not a substitute for a clinician. Dataset: Pima Indians Diabetes (NIDDK / UCI).</p>
 </footer>
 </body>

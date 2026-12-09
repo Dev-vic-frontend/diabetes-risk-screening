@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How good is the model? | Diabetes Risk Screening</title>
+<meta name="description" content="An honest look at the diabetes risk model: ROC curve, what each cutoff catches and misses, which inputs matter, and its limits.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="How good is the diabetes risk model?">
+<meta property="og:description" content="ROC curve, an interactive cutoff slider, feature importance and the model's limits, shown honestly.">
+<meta property="og:image" content="https://diabetes-risk-screening.vercel.app/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 9 10.500 9 16a9 9 0 0 1-18 0C7 13.500 12 9 16 3z" fill="currentColor"/></svg> Diabetes Risk Screening</a>
+    <nav class="top-actions" aria-label="Main">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="btn btn-sm" href="check.html">Check</a>
+      <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="content">
+  <section class="page-head">
+    <h1 class="h1-sm">How good is the model?</h1>
+    <p class="lead">An honest look at what this model can and can't do. All figures come from cross-validated predictions: every person's score was produced by a model that never saw that person's row.</p>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="charts">
+    <section class="card chart-card" aria-labelledby="roc-title">
+      <h3 id="roc-title">ROC curve</h3>
+      <p class="muted small">Each point is a possible cutoff. Higher and further left is better; the dashed diagonal is a coin flip.</p>
+      <svg id="roc" viewBox="0 0 300 300" role="img" aria-label="ROC curve"></svg>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="cut-title">
+      <h3 id="cut-title">What does a cutoff catch and miss?</h3>
+      <p class="muted small">Anyone scoring at or above the cutoff gets flagged. Drag the slider to see the trade-off.</p>
+      <div class="big-t">Cutoff: <span id="t-val"></span></div>
+      <input type="range" id="t-slider" min="1" max="99" step="1" aria-label="Screening cutoff in percent">
+      <div class="presets" role="group" aria-label="Cutoff presets">
+        <button type="button" class="btn-outline" data-preset="site">This site's cutoff</button>
+        <button type="button" class="btn-outline" data-preset="balanced">Balanced</button>
+        <button type="button" class="btn-outline" data-preset="strict">Fewer false alarms (50%)</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div><b id="r-tpr"></b> of 100 people <em>with</em> diabetes get flagged (the rest are missed).</div>
+        <div><b id="r-fpr"></b> of 100 people <em>without</em> diabetes get flagged by mistake.</div>
+        <div>Of everyone flagged, <b id="r-prec"></b> really have diabetes.</div>
+        <div><b id="r-flag"></b> of all people would be flagged.</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card sec-gap">
+    <h3 style="margin-top:0">Does a higher score really mean higher risk?</h3>
+    <p class="muted small">Yes, it ranks people well, but the score is not a probability. Here is the share of people with diabetes in each score band.</p>
+    <div id="cal" class="cal"></div>
+  </section>
+
+  <section class="card sec-gap">
+    <h3 style="margin-top:0">Which inputs matter?</h3>
+    <p class="muted small">The model is a logistic regression. These are its standardized coefficients: right pushes the score up, left pushes it down. Longer bars matter more.</p>
+    <ul id="coefs" class="coefs"></ul>
+  </section>
+
+  <section class="card sec-gap prose">
+    <h2>What to keep in mind</h2>
+    <ul>
+      <li><strong>The cutoff here is generous.</strong> At this site's cutoff the model flags almost everyone with diabetes, but it also flags a large share of everyone else (see the slider). That suits a "better safe than sorry, go get tested" message, not a precise answer.</li>
+      <li><strong>Narrow data.</strong> 768 women aged 21+ of Pima heritage. It may not carry over to men, younger people or other populations.</li>
+      <li><strong>Glucose dominates.</strong> The model is mostly a glucose detector with some help from BMI, pregnancies, family history and age.</li>
+      <li><strong>Missing values.</strong> In the original data, zeros in glucose, blood pressure, skin fold, insulin and BMI meant "not measured". They are treated as missing and filled with typical values.</li>
+      <li><strong>Not medical advice.</strong> A clinician's blood test is the only real answer.</li>
+    </ul>
+    <p class="muted small">Code, training pipeline and data are open source: <a href="https://github.com/Dev-vic-frontend/diabetes-risk-screening" target="_blank" rel="noopener">github.com/Dev-vic-frontend/diabetes-risk-screening</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><a href="check.html">Check my risk</a> · <a href="index.html">Home</a></p>
+  <p>Educational project. Not medical advice, not a diagnosis, and not a substitute for a clinician. Dataset: Pima Indians Diabetes (NIDDK / UCI).</p>
+</footer>
+
+<script src="model.js"></script>
+<script src="stats.js"></script>
+<script src="viz.js"></script>
+<script src="modelpage.js"></script>
+</body>
+</html>
