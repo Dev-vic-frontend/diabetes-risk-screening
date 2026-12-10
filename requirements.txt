@@ -1,6 +1,6 @@
 numpy
 pandas
-scikit-learn
+scikit-learn==1.9.1  # must match the version that saved model.joblib
 matplotlib
 joblib
 streamlit

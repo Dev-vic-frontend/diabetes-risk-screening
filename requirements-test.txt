@@ -1,0 +1,8 @@
+# What the automatic tests need (no Streamlit). scikit-learn is pinned to the
+# version that saved model.joblib, so the saved model loads identically.
+numpy==2.5.4
+pandas==3.1.0
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+pytest

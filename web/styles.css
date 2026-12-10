@@ -244,6 +244,10 @@ table.ps th { width: 38%; font-weight: 600; }
 .account { display: inline-flex; align-items: center; gap: 12px; }
 .account:empty { display: none; }
 @media (max-width: 560px) { .navlink.nav-keep { display: inline; } .top-actions { gap: 10px; } }
+.navlink { white-space: nowrap; }
+.top-inner { gap: 12px; }
+.top .brand { line-height: 1.15; min-width: 0; }
+@media (max-width: 400px) { .top .brand { font-size: .95rem; } .top-actions { gap: 8px; } }
 .linkish { background: none; border: 0; padding: 0; font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted); cursor: pointer; }
 .linkish:hover { color: var(--accent); }
 .danger-text { color: var(--err); }
