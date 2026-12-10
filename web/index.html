@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diabetes Risk Screening: a free, private machine-learning demo</title>
-<meta name="description" content="Get an educational machine-learning risk score for diabetes and see, in plain language, which measurements drove it. Runs entirely in your browser; nothing is stored or sent.">
+<meta name="description" content="Get an educational machine-learning risk score for diabetes and see, in plain language, which measurements drove it. Runs in your browser; nothing is stored unless you choose to save it to an account.">
 <meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Diabetes Risk Screening">
@@ -24,6 +24,7 @@
       <a class="navlink" href="#how">How it works</a>
       <a class="navlink" href="#about">About</a>
       <a class="navlink" href="model.html">Model</a>
+      <span id="account" class="account"></span>
       <a class="btn btn-sm" href="check.html">Check</a>
       <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
@@ -101,7 +102,7 @@
         <li><strong>Screening cutoff.</strong> The cutoff is set low (a score of 19%) to catch nearly everyone with diabetes, so many flagged people are healthy. In the training data about 3 in 4 people scored above it (<a href="model.html">see the trade-off</a>).</li>
         <li><strong>A score is not a probability.</strong> It is not the chance that you have diabetes. Only a clinician's blood test can tell.</li>
       </ul>
-      <p class="muted small"><strong>Privacy:</strong> everything is calculated in your browser. Nothing you type is sent, stored or tracked. The only thing saved is your light/dark theme choice.</p>
+      <p class="muted small"><strong>Privacy:</strong> your check is calculated in your browser. Nothing is stored unless you create an account and choose to save a result, and you can delete it any time. No ads or tracking. <a href="privacy.html">Read the privacy notice</a>.</p>
     </div>
   </section>
 
@@ -115,8 +116,11 @@
 </main>
 
 <footer class="wrap foot">
-  <p><a href="check.html">Check my risk</a> · <a href="model.html">How good is the model?</a></p>
+  <p><a href="check.html">Check my risk</a> · <a href="model.html">How good is the model?</a> · <a href="privacy.html">Privacy</a></p>
   <p>Educational project. Not medical advice, not a diagnosis, and not a substitute for a clinician. Dataset: Pima Indians Diabetes (NIDDK / UCI).</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>

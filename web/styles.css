@@ -239,3 +239,38 @@ table.ps th { width: 38%; font-weight: 600; }
 .coefs { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 9px; }
 .prose { max-width: 720px; } .prose h3 { margin-top: 22px; }
 .sec-gap { margin-top: 20px; }
+
+/* ---- accounts ---- */
+.account { display: inline-flex; align-items: center; gap: 12px; }
+.account:empty { display: none; }
+@media (max-width: 560px) { .navlink.nav-keep { display: inline; } .top-actions { gap: 10px; } }
+.linkish { background: none; border: 0; padding: 0; font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+.linkish:hover { color: var(--accent); }
+.danger-text { color: var(--err); }
+.narrow { max-width: 560px; }
+.auth-card { margin: 40px 0; }
+.auth-card .field { margin: 18px 0 14px; }
+.auth-card input[type=email] {
+  width: 100%; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.check-line { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; margin: 6px 0 16px; line-height: 1.45; }
+.check-line input { margin-top: 3px; accent-color: var(--accent); }
+.note.ok { background: var(--ok-soft); color: var(--ok); }
+.save-box { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 4px; }
+a.btn-outline { display: inline-block; text-decoration: none; }
+.btn-outline:disabled { opacity: .6; cursor: default; }
+.btn-outline.danger { color: var(--err); border-color: var(--err); }
+.btn-outline.danger:hover { background: var(--err-soft); }
+#trend { width: 100%; display: block; }
+.table-wrap { overflow-x: auto; }
+table.hist { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.hist th, table.hist td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.hist th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.data-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.data-actions .btn-outline { margin-top: 0; }
+.confirm { margin-top: 14px; background: var(--err-soft); border-radius: 12px; padding: 12px 14px; }
+.confirm p { margin: 0 0 8px; color: var(--err); font-weight: 600; font-size: .9rem; }
+.confirm input { padding: 8px 10px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); width: 9em; }
+.confirm .btn-outline { margin-top: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

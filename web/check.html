@@ -18,7 +18,8 @@
     <a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 9 10.500 9 16a9 9 0 0 1-18 0C7 13.500 12 9 16 3z" fill="currentColor"/></svg> Diabetes Risk Screening</a>
     <div class="top-actions">
       <a class="navlink" href="model.html">How good is it?</a>
-      <a class="back" href="index.html">&larr; Back to home</a>
+      <span id="account" class="account"></span>
+      <a class="back" href="index.html">&larr; Home</a>
       <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
       </button>
@@ -29,7 +30,7 @@
 <main class="wrap">
   <section class="page-head">
     <h1 class="h1-sm">Check your score</h1>
-    <p class="lead">Fill in what you know. Only glucose, BMI, age and pregnancies are required; leave the rest blank if you're unsure. Nothing you enter leaves your browser.</p>
+    <p class="lead">Fill in what you know. Only glucose, BMI, age and pregnancies are required; leave the rest blank if you're unsure. Your check is calculated in your browser; nothing is stored unless you sign in and choose to save it.</p>
   </section>
 
   <div class="grid">
@@ -162,6 +163,19 @@
 
       <p class="note info"><strong>This is a model score, not the chance that you have diabetes.</strong> It is deliberately set to flag most people who do, which also flags many who don't. Only a clinician's blood test can tell.</p>
 
+      <div class="noprint save-box" id="save-box" hidden>
+        <h3>Track it over time</h3>
+        <div id="save-out">
+          <p class="small muted">Sign in to save this result to your private history and see how your score changes over time. You'll need to run the check again after signing in.</p>
+          <a class="btn-outline" id="save-login" href="login.html">Sign in to save results</a>
+        </div>
+        <div id="save-in" hidden>
+          <button type="button" class="btn-outline" id="save-btn">Save to my history</button>
+          <p class="small muted">Saves the measurements above and the score to your account. Only you can see them, and you can delete them any time. <a href="privacy.html">Privacy</a></p>
+        </div>
+        <p id="save-status" class="small" role="status"></p>
+      </div>
+
       <div class="noprint">
         <button type="button" class="btn-outline" id="print-btn">Print or save a summary (PDF)</button>
       </div>
@@ -186,10 +200,13 @@
 </main>
 
 <footer class="wrap foot">
-  <p><a href="model.html">How good is the model?</a> · <a href="index.html">Home</a></p>
+  <p><a href="model.html">How good is the model?</a> · <a href="privacy.html">Privacy</a> · <a href="index.html">Home</a></p>
   <p>Educational project. Not medical advice, not a diagnosis, and not a substitute for a clinician.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
 <script src="model.js"></script>
 <script src="stats.js"></script>
 <script src="predict.js"></script>

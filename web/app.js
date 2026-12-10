@@ -225,6 +225,60 @@
   }
   $("print-btn").addEventListener("click", () => window.print());
 
+  // ---- save to history (only when accounts are configured) ----
+  let lastPayload = null;
+  const authOn = !!(window.Auth && Auth.enabled);
+  function syncSaveBox() {
+    if (!authOn) return;
+    $("save-box").hidden = false;
+    $("save-out").hidden = !!Auth.user;
+    $("save-in").hidden = !Auth.user;
+  }
+  if (authOn) {
+    $("save-login").href = Auth.page("login");
+    Auth.ready.then(syncSaveBox);
+    document.addEventListener("auth-change", syncSaveBox);
+  }
+  function resetSave() {
+    $("save-btn").disabled = false;
+    $("save-btn").textContent = "Save to my history";
+    $("save-status").textContent = "";
+  }
+  $("save-btn").addEventListener("click", async () => {
+    if (!authOn || !Auth.user || !lastPayload) return;
+    const btn = $("save-btn"), status = $("save-status");
+    btn.disabled = true;
+    status.textContent = "Saving…";
+    const { error } = await Auth.client.from("checks").insert(lastPayload);
+    if (error) {
+      status.textContent = "Couldn't save: " + error.message;
+      btn.disabled = false;
+      return;
+    }
+    btn.textContent = "Saved ✓";
+    status.textContent = "Saved to your history. ";
+    const a = document.createElement("a");
+    a.href = Auth.page("history");
+    a.textContent = "View my history →";
+    status.append(a);
+  });
+  function buildPayload(entered, male, score) {
+    const r1 = (x) => (x === null || x === undefined || Number.isNaN(x) ? null : Math.round(x * 10) / 10);
+    return {
+      sex: male ? "male" : "female",
+      glucose_mgdl: r1(entered.Glucose),
+      bmi: r1(entered.BMI),
+      age: Math.round(entered.Age),
+      pregnancies: male ? null : Math.round(entered.Pregnancies),
+      pedigree: entered.DiabetesPedigreeFunction === null ? null : Math.round(entered.DiabetesPedigreeFunction * 1000) / 1000,
+      blood_pressure: r1(entered.BloodPressure),
+      skin_thickness: r1(entered.SkinThickness),
+      insulin: r1(entered.Insulin),
+      score: Math.round(score * 10000) / 10000,
+      model_version: "v1",
+    };
+  }
+
   // ---- submit ----
   $("form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -261,6 +315,8 @@
     drivers(parts, male);
     initWhatIf(v, score);
     fillPrintSummary(entered, score, parts, male, high);
+    lastPayload = buildPayload(entered, male, score);
+    resetSave();
     if (matchMedia("(max-width: 899px)").matches) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 

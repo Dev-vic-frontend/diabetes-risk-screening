@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Diabetes Risk Screening</title>
+<meta name="description" content="What Diabetes Risk Screening stores, where, and how to delete it.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 9 10.500 9 16a9 9 0 0 1-18 0C7 13.500 12 9 16 3z" fill="currentColor"/></svg> Diabetes Risk Screening</a>
+    <nav class="top-actions" aria-label="Main">
+      <span id="account" class="account"></span>
+      <a class="btn btn-sm" href="check.html">Check</a>
+      <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap narrow">
+  <section class="card prose">
+    <h1 class="h1-sm">Privacy notice</h1>
+    <p class="muted small">Last updated: 10 December 2026</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Checking your risk happens <strong>entirely in your browser</strong>. Nothing is sent anywhere unless you sign in <em>and</em> press "Save to my history".</li>
+      <li>If you save a result, we store the measurements you entered and the score, linked to your email login. Nothing else.</li>
+      <li>Only you can see your saved results. You can download or delete them, or delete your whole account, at any time.</li>
+      <li>We don't sell data, show ads, or use analytics or tracking cookies.</li>
+    </ul>
+
+    <h2>What is stored when you have an account</h2>
+    <ul>
+      <li><strong>Your login:</strong> your email address and sign-in timestamps, managed by our authentication provider.</li>
+      <li><strong>Saved checks (only if you choose to save):</strong> sex, glucose, BMI, age, pregnancies, and any optional values you entered (family-history score, blood pressure, skin fold, insulin), plus the model score and the date.</li>
+      <li><strong>On your device:</strong> your sign-in session and your light/dark theme choice, in your browser's local storage.</li>
+    </ul>
+    <p>Measurements like these are health data, which privacy laws treat as sensitive. We only store them because you ask us to, and only so you can see your own history.</p>
+
+    <h2>Where it is stored</h2>
+    <p>Accounts and saved checks are stored with <a href="https://supabase.com" target="_blank" rel="noopener">Supabase</a>, a hosted database provider. The website itself is served by <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>. Database security rules allow each account to read, add and delete only its own saved checks; saved checks cannot be edited.</p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li><strong>Use it without an account.</strong> Everything works without signing in; nothing is stored.</li>
+      <li><strong>Download your data</strong> as a file from <em>My history</em>.</li>
+      <li><strong>Delete individual results</strong> or <strong>delete your account</strong> from <em>My history</em>. Deleting your account removes your login and every saved check immediately.</li>
+    </ul>
+
+    <h2>Who can use it</h2>
+    <p>Accounts are for adults aged 18 and over.</p>
+
+    <h2>Not medical advice</h2>
+    <p>This is an educational machine-learning demo. It is not a medical device and does not diagnose diabetes. Please see a clinician for testing.</p>
+
+    <h2>Questions</h2>
+    <p>This is an open-source project. You can raise questions or requests on its <a href="https://github.com/Dev-vic-frontend/diabetes-risk-screening/issues" target="_blank" rel="noopener">GitHub issues page</a>. Please don't post health information there.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><a href="index.html">Home</a> · <a href="check.html">Check my risk</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
