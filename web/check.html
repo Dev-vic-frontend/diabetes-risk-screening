@@ -213,6 +213,9 @@
   const toLogin = () => location.replace(Auth.page("login") + "?next=check");
   if (!Auth.enabled) return toLogin();
   if (!(await Auth.ready)) return toLogin();
+  // Accounts must have recovery questions before running a check.
+  const qa = await Auth.client.rpc("has_security_answers");
+  if (!qa.error && qa.data === false) return location.replace(Auth.page("login") + "?mode=questions&next=check");
   document.body.classList.remove("gate-locked");
   document.addEventListener("auth-change", (e) => { if (!e.detail) toLogin(); });
 })();

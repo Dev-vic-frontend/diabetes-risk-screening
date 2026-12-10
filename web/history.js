@@ -14,6 +14,7 @@
   show("state-loading", false);
   if (!Auth.enabled) { show("state-off", true); return; }
   $("to-login").href = Auth.page("login");
+  $("change-qa").href = Auth.page("login") + "?mode=questions&next=history";
 
   let currentId;
   async function start(user) {
