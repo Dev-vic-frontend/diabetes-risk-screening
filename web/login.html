@@ -11,50 +11,132 @@
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
 </head>
-<body>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 9 10.500 9 16a9 9 0 0 1-18 0C7 13.500 12 9 16 3z" fill="currentColor"/></svg> Diabetes Risk Screening</a>
-    <nav class="top-actions" aria-label="Main">
-      <a class="navlink" href="index.html">Home</a>
-      <a class="btn btn-sm" href="check.html">Check</a>
+<body class="auth-page">
+
+<div class="auth-shell">
+  <!-- Brand / value panel -->
+  <aside class="auth-brand" aria-hidden="true">
+    <a class="auth-logo light" href="index.html" tabindex="-1">
+      <span class="logo-mark"><svg viewBox="0 0 32 32" width="18" height="18"><path d="M16 3c4 6 9 10.500 9 16a9 9 0 0 1-18 0C7 13.500 12 9 16 3z" fill="currentColor"/></svg></span>
+      Diabetes Risk Screening
+    </a>
+
+    <div class="brand-copy">
+      <h2>Track your risk over time, privately.</h2>
+      <p>Save the checks you choose and watch how your score changes as your numbers change.</p>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-head">
+        <span>Your score over time</span>
+        <span class="preview-chip">▼ 18 pts</span>
+      </div>
+      <svg viewBox="0 0 300 110" class="preview-chart">
+        <defs>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5eead4" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" x2="300" y1="80" y2="80" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/>
+        <path d="M10 28 L70 34 L130 46 L190 58 L250 66 L290 70 L290 110 L10 110 Z" fill="url(#pg)"/>
+        <path d="M10 28 L70 34 L130 46 L190 58 L250 66 L290 70" fill="none" stroke="#5eead4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="#0b3b37" stroke="#5eead4" stroke-width="2.500">
+          <circle cx="10" cy="28" r="4.500"/><circle cx="70" cy="34" r="4.500"/><circle cx="130" cy="46" r="4.500"/>
+          <circle cx="190" cy="58" r="4.500"/><circle cx="250" cy="66" r="4.500"/><circle cx="290" cy="70" r="5.500"/>
+        </g>
+      </svg>
+      <div class="preview-foot"><span>Jan</span><span>Example data</span><span>Jun</span></div>
+    </div>
+
+    <ul class="brand-points">
+      <li><span>🔒</span><div><strong>Only you can see your data</strong>Enforced by the database, not just the website.</div></li>
+      <li><span>✉️</span><div><strong>No password to remember</strong>Sign in with a secure one-time email link.</div></li>
+      <li><span>🗑️</span><div><strong>Delete everything, any time</strong>Download or erase your history in one click.</div></li>
+    </ul>
+
+    <p class="brand-foot">Educational tool · Not a diagnosis · Data hosted in the EU</p>
+  </aside>
+
+  <!-- Sign-in panel -->
+  <main class="auth-main">
+    <div class="auth-top">
+      <a class="auth-logo mobile-only" href="index.html">
+        <span class="logo-mark"><svg viewBox="0 0 32 32" width="18" height="18"><path d="M16 3c4 6 9 10.500 9 16a9 9 0 0 1-18 0C7 13.500 12 9 16 3z" fill="currentColor"/></svg></span>
+        Diabetes Risk Screening
+      </a>
+      <a class="auth-back" href="index.html">&larr; Back to site</a>
       <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
       </button>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap narrow">
-  <section class="card auth-card">
-    <h1 class="h1-sm">Sign in or create an account</h1>
-    <p class="muted">No password needed. Enter your email and we'll send you a secure sign-in link. New here? The same link creates your account.</p>
-
-    <div id="auth-off" class="note warn" hidden>Accounts aren't switched on for this site yet. You can still <a href="check.html">check your risk</a> without signing in.</div>
-
-    <div id="signed-in" hidden>
-      <p class="note info">You're signed in as <strong id="who"></strong>.</p>
-      <p><a class="btn" href="history.html" id="to-history">Go to my history &rarr;</a></p>
     </div>
 
-    <form id="login-form" novalidate hidden>
-      <div class="field">
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-      </div>
-      <label class="check-line"><input type="checkbox" id="agree" required> I'm 18 or older and I've read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>. I understand that results I choose to save are stored in my account.</label>
-      <div id="login-msg" class="note" role="status" hidden></div>
-      <button type="submit" class="primary" id="send">Email me a sign-in link</button>
-    </form>
+    <div class="auth-box">
+      <!-- accounts not configured -->
+      <section id="auth-off" hidden>
+        <h1>Accounts are coming soon</h1>
+        <p class="auth-sub">You can still check your risk without an account.</p>
+        <a class="auth-btn" href="check.html">Check my risk</a>
+      </section>
 
-    <p class="muted small">Your account only stores the results you choose to save. You can download or delete everything at any time from <em>My history</em>.</p>
-  </section>
-</main>
+      <!-- already signed in -->
+      <section id="signed-in" hidden>
+        <div class="state-icon ok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h1>You're signed in</h1>
+        <p class="auth-sub">Signed in as <strong id="who"></strong></p>
+        <a class="auth-btn" id="to-history" href="history.html">Go to my history</a>
+        <a class="auth-btn ghost" href="check.html">Run a new check</a>
+      </section>
 
-<footer class="wrap foot">
-  <p><a href="privacy.html">Privacy</a> · <a href="index.html">Home</a></p>
-  <p>Educational project. Not medical advice, not a diagnosis, and not a substitute for a clinician.</p>
-</footer>
+      <!-- email form -->
+      <section id="step-email" hidden>
+        <h1>Welcome</h1>
+        <p class="auth-sub">Sign in or create a free account. We'll email you a secure link, no password needed.</p>
+
+        <form id="login-form" novalidate>
+          <label for="email" class="auth-label">Email address</label>
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="login-msg">
+          </div>
+
+          <label class="auth-check">
+            <input type="checkbox" id="agree" required>
+            <span class="box" aria-hidden="true"></span>
+            <span>I'm 18 or older and agree to the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>. Results I choose to save are stored in my account.</span>
+          </label>
+
+          <div id="login-msg" class="auth-msg" role="alert" hidden></div>
+
+          <button type="submit" class="auth-btn" id="send">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="label">Continue with email</span>
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+        <a class="auth-btn ghost" href="check.html">Continue without an account</a>
+        <p class="auth-fine">New here? The same link creates your account. Everything still works without one.</p>
+      </section>
+
+      <!-- link sent -->
+      <section id="step-sent" hidden>
+        <div class="state-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h1>Check your inbox</h1>
+        <p class="auth-sub">We sent a sign-in link to <strong id="sent-to"></strong>. Open it on this device to finish signing in.</p>
+        <ul class="auth-tips">
+          <li>The email comes from Supabase Auth and can take a minute.</li>
+          <li>Not there? Check your spam or promotions folder.</li>
+        </ul>
+        <div id="sent-msg" class="auth-msg" role="status" hidden></div>
+        <button type="button" class="auth-btn ghost" id="resend" disabled>Resend link</button>
+        <button type="button" class="auth-link" id="change-email">Use a different email</button>
+      </section>
+    </div>
+
+    <p class="auth-legal"><a href="privacy.html">Privacy</a> · Educational project, not medical advice</p>
+  </main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="config.js"></script>
@@ -62,39 +144,83 @@
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
-  if (!Auth.enabled) { $("auth-off").hidden = false; return; }
+  const steps = ["auth-off", "signed-in", "step-email", "step-sent"];
+  const go = (id) => steps.forEach((s) => { $(s).hidden = s !== id; });
+
+  if (!Auth.enabled) { go("auth-off"); return; }
   $("to-history").href = Auth.page("history");
 
-  function show(user) {
-    $("signed-in").hidden = !user;
-    $("login-form").hidden = !!user;
-    if (user) $("who").textContent = user.email;
+  function render(user) {
+    if (user) { $("who").textContent = user.email; go("signed-in"); }
+    else if ($("step-sent").hidden) go("step-email");
   }
-  show(await Auth.ready);
-  document.addEventListener("auth-change", (e) => show(e.detail));
+  render(await Auth.ready);
+  document.addEventListener("auth-change", (e) => render(e.detail));
 
-  const msg = $("login-msg");
-  function say(text, kind) { msg.textContent = text; msg.className = "note " + kind; msg.hidden = false; }
+  function say(el, text, kind) { el.textContent = text; el.className = "auth-msg " + kind; el.hidden = !text; }
 
-  $("login-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = $("email").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please enter a valid email address.", "err"); return; }
-    if (!$("agree").checked) { say("Please confirm the box above to continue.", "err"); return; }
-    const btn = $("send");
-    btn.disabled = true; btn.textContent = "Sending…";
+  let lastEmail = "", timer = null;
+  function cooldown(seconds) {
+    const btn = $("resend");
+    clearInterval(timer);
+    let left = seconds;
+    btn.disabled = true;
+    btn.textContent = "Resend link in " + left + "s";
+    timer = setInterval(() => {
+      left -= 1;
+      if (left <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = "Resend link"; }
+      else btn.textContent = "Resend link in " + left + "s";
+    }, 1000);
+  }
+
+  async function send(email) {
     const { error } = await Auth.client.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: new URL(Auth.page("history"), location.href).href },
     });
-    btn.disabled = false; btn.textContent = "Email me a sign-in link";
-    if (error) {
-      say(/rate|seconds|too many/i.test(error.message)
-        ? "Too many sign-in emails were requested. Please wait a minute and try again."
-        : "Couldn't send the link: " + error.message, "err");
-    } else {
-      say("Check your inbox for a sign-in link from Supabase (it may take a minute, and check spam). Open it on this device to sign in.", "ok");
+    if (!error) return null;
+    return /rate|seconds|too many/i.test(error.message)
+      ? "Too many sign-in emails were requested. Please wait a minute and try again."
+      : "We couldn't send the link: " + error.message;
+  }
+
+  $("email").addEventListener("input", () => { $("email").removeAttribute("aria-invalid"); say($("login-msg"), "", ""); });
+
+  $("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      $("email").setAttribute("aria-invalid", "true");
+      say($("login-msg"), "Please enter a valid email address.", "err");
+      $("email").focus();
+      return;
     }
+    if (!$("agree").checked) { say($("login-msg"), "Please tick the box to agree before continuing.", "err"); return; }
+    const btn = $("send");
+    btn.classList.add("loading"); btn.disabled = true;
+    const err = await send(email);
+    btn.classList.remove("loading"); btn.disabled = false;
+    if (err) { say($("login-msg"), err, "err"); return; }
+    lastEmail = email;
+    $("sent-to").textContent = email;
+    say($("sent-msg"), "", "");
+    go("step-sent");
+    cooldown(60);
+  });
+
+  $("resend").addEventListener("click", async () => {
+    $("resend").disabled = true;
+    const err = await send(lastEmail);
+    if (err) { say($("sent-msg"), err, "err"); $("resend").disabled = false; return; }
+    say($("sent-msg"), "A new link is on its way.", "ok");
+    cooldown(60);
+  });
+
+  $("change-email").addEventListener("click", () => {
+    clearInterval(timer);
+    go("step-email");
+    $("email").focus();
+    $("email").select();
   });
 })();
 </script>
