@@ -1,0 +1,36 @@
+<!-- Supabase: Authentication > Emails > Templates > Confirm sign up
+     Subject: Confirm your Diabetes Risk Screening account -->
+<!DOCTYPE html>
+<html lang="en">
+<body style="margin:0;padding:0;background:#f1f5f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f4;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;">
+        <tr><td style="background:#0f766e;background-image:linear-gradient(135deg,#0f766e,#115e59);padding:26px 32px;">
+          <span style="font-size:18px;font-weight:700;color:#ffffff;">&#128167; Diabetes Risk Screening</span>
+        </td></tr>
+        <tr><td style="padding:32px;">
+          <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;color:#0f172a;">Confirm your email</h1>
+          <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#475569;">
+            Thanks for creating an account. Click the button below to confirm <strong style="color:#0f172a;">{{ .Email }}</strong> and start checking your risk.
+          </p>
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#0f766e;">
+            <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Confirm my email</a>
+          </td></tr></table>
+          <p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#64748b;">
+            Button not working? Copy this link into your browser:<br>
+            <a href="{{ .ConfirmationURL }}" style="color:#0f766e;word-break:break-all;">{{ .ConfirmationURL }}</a>
+          </p>
+          <p style="margin:20px 0 0;font-size:13px;line-height:1.6;color:#64748b;">
+            If you didn't create this account, you can ignore this email. Nothing will happen.
+          </p>
+        </td></tr>
+        <tr><td style="padding:18px 32px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.5;color:#94a3b8;">
+          Educational tool. Not a medical diagnosis.<br>
+          <a href="https://diabetes-risk-screening.vercel.app" style="color:#64748b;">diabetes-risk-screening.vercel.app</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
