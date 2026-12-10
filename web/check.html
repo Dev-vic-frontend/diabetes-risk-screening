@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check your score | Diabetes Risk Screening</title>
-<meta name="description" content="Enter a few measurements to get an educational diabetes risk score and see what drove it. Runs in your browser; nothing is stored or sent.">
+<meta name="description" content="Enter a few measurements to get an educational diabetes risk score and see what drove it. Free account required. The score is calculated in your browser; results are stored only if you save them.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
 </head>
-<body>
+<body class="gate-locked">
 <a class="skip" href="#form">Skip to the form</a>
 
 <header class="top">
@@ -30,7 +30,7 @@
 <main class="wrap">
   <section class="page-head">
     <h1 class="h1-sm">Check your score</h1>
-    <p class="lead">Fill in what you know. Only glucose, BMI, age and pregnancies are required; leave the rest blank if you're unsure. Your check is calculated in your browser; nothing is stored unless you sign in and choose to save it.</p>
+    <p class="lead">Fill in what you know. Only glucose, BMI, age and pregnancies are required; leave the rest blank if you're unsure. Your score is calculated in your browser, and it is only stored if you press "Save to my history".</p>
   </section>
 
   <div class="grid">
@@ -207,6 +207,16 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="config.js"></script>
 <script src="auth.js"></script>
+<script>
+// Checks are for signed-in accounts only: send everyone else to sign in first.
+(async function () {
+  const toLogin = () => location.replace(Auth.page("login") + "?next=check");
+  if (!Auth.enabled) return toLogin();
+  if (!(await Auth.ready)) return toLogin();
+  document.body.classList.remove("gate-locked");
+  document.addEventListener("auth-change", (e) => { if (!e.detail) toLogin(); });
+})();
+</script>
 <script src="model.js"></script>
 <script src="stats.js"></script>
 <script src="predict.js"></script>

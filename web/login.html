@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in | Diabetes Risk Screening</title>
-<meta name="description" content="Sign in to save your diabetes risk checks and see how they change over time.">
+<meta name="description" content="Sign in or create a free account to check your diabetes risk and keep a private history.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -51,7 +51,7 @@
 
     <ul class="brand-points">
       <li><span>🔒</span><div><strong>Only you can see your data</strong>Enforced by the database, not just the website.</div></li>
-      <li><span>✉️</span><div><strong>No password to remember</strong>Sign in with a secure one-time email link.</div></li>
+      <li><span>✉️</span><div><strong>Verified accounts</strong>Every email is confirmed before the first sign-in.</div></li>
       <li><span>🗑️</span><div><strong>Delete everything, any time</strong>Download or erase your history in one click.</div></li>
     </ul>
 
@@ -72,65 +72,134 @@
     </div>
 
     <div class="auth-box">
-      <!-- accounts not configured -->
+      <!-- accounts unavailable -->
       <section id="auth-off" hidden>
-        <h1>Accounts are coming soon</h1>
-        <p class="auth-sub">You can still check your risk without an account.</p>
-        <a class="auth-btn" href="check.html">Check my risk</a>
+        <h1>Sign-in is unavailable</h1>
+        <p class="auth-sub">We couldn't reach the sign-in service. Please check your connection and reload the page.</p>
+        <button type="button" class="auth-btn" onclick="location.reload()">Reload</button>
       </section>
 
-      <!-- already signed in -->
-      <section id="signed-in" hidden>
-        <div class="state-icon ok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h1>You're signed in</h1>
-        <p class="auth-sub">Signed in as <strong id="who"></strong></p>
-        <a class="auth-btn" id="to-history" href="history.html">Go to my history</a>
-        <a class="auth-btn ghost" href="check.html">Run a new check</a>
-      </section>
+      <!-- tabs -->
+      <div class="auth-tabs" id="tabs" role="tablist" hidden>
+        <button type="button" role="tab" id="tab-signin" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-signup" aria-selected="false">Create account</button>
+      </div>
 
-      <!-- email form -->
-      <section id="step-email" hidden>
-        <h1>Welcome</h1>
-        <p class="auth-sub">Sign in or create a free account. We'll email you a secure link, no password needed.</p>
-
-        <form id="login-form" novalidate>
-          <label for="email" class="auth-label">Email address</label>
+      <!-- sign in -->
+      <section id="step-signin" hidden>
+        <h1>Welcome back</h1>
+        <p class="auth-sub" id="signin-sub">Sign in to check your risk and see your saved history.</p>
+        <form id="signin-form" novalidate>
+          <label for="si-email" class="auth-label">Email address</label>
           <div class="input-icon">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="login-msg">
+            <input id="si-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
           </div>
+          <div class="label-row">
+            <label for="si-pass" class="auth-label">Password</label>
+            <button type="button" class="auth-link inline" id="to-forgot">Forgot password?</button>
+          </div>
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="si-pass" type="password" autocomplete="current-password" required placeholder="Your password">
+            <button type="button" class="pw-toggle" aria-label="Show password" data-for="si-pass">Show</button>
+          </div>
+          <div id="signin-msg" class="auth-msg" role="alert" hidden></div>
+          <button type="button" class="auth-link" id="signin-resend" hidden>Resend confirmation email</button>
+          <button type="submit" class="auth-btn" id="signin-btn"><span class="spinner" aria-hidden="true"></span><span class="label">Sign in</span></button>
+        </form>
+        <p class="auth-fine">New here? <button type="button" class="auth-link inline" id="to-signup">Create a free account</button></p>
+      </section>
 
+      <!-- create account -->
+      <section id="step-signup" hidden>
+        <h1>Create your account</h1>
+        <p class="auth-sub">It's free. We'll email you a link to confirm your address before your first sign-in.</p>
+        <form id="signup-form" novalidate>
+          <label for="su-email" class="auth-label">Email address</label>
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input id="su-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          </div>
+          <label for="su-pass" class="auth-label gap">Create a password</label>
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="su-pass" type="password" autocomplete="new-password" required placeholder="At least 8 characters" aria-describedby="pw-rules">
+            <button type="button" class="pw-toggle" aria-label="Show password" data-for="su-pass">Show</button>
+          </div>
+          <div class="pw-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <ul class="pw-rules" id="pw-rules">
+            <li data-rule="len">8+ characters</li>
+            <li data-rule="letter">A letter</li>
+            <li data-rule="num">A number</li>
+          </ul>
+          <label for="su-pass2" class="auth-label gap">Confirm password</label>
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <input id="su-pass2" type="password" autocomplete="new-password" required placeholder="Type it again">
+          </div>
           <label class="auth-check">
             <input type="checkbox" id="agree" required>
             <span class="box" aria-hidden="true"></span>
-            <span>I'm 18 or older and agree to the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>. Results I choose to save are stored in my account.</span>
+            <span>I'm 18 or older and agree to the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span>
           </label>
-
-          <div id="login-msg" class="auth-msg" role="alert" hidden></div>
-
-          <button type="submit" class="auth-btn" id="send">
-            <span class="spinner" aria-hidden="true"></span>
-            <span class="label">Continue with email</span>
-          </button>
+          <div id="signup-msg" class="auth-msg" role="alert" hidden></div>
+          <button type="submit" class="auth-btn" id="signup-btn"><span class="spinner" aria-hidden="true"></span><span class="label">Create account</span></button>
         </form>
-
-        <div class="auth-divider"><span>or</span></div>
-        <a class="auth-btn ghost" href="check.html">Continue without an account</a>
-        <p class="auth-fine">New here? The same link creates your account. Everything still works without one.</p>
+        <p class="auth-fine">Already have an account? <button type="button" class="auth-link inline" id="to-signin">Sign in</button></p>
       </section>
 
-      <!-- link sent -->
-      <section id="step-sent" hidden>
+      <!-- confirm email -->
+      <section id="step-confirm" hidden>
         <div class="state-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
-        <h1>Check your inbox</h1>
-        <p class="auth-sub">We sent a sign-in link to <strong id="sent-to"></strong>. Open it on this device to finish signing in.</p>
+        <h1>Confirm your email</h1>
+        <p class="auth-sub">We sent a confirmation link to <strong id="confirm-to"></strong>. Click it to activate your account, then you'll be signed in automatically.</p>
         <ul class="auth-tips">
           <li>The email comes from Supabase Auth and can take a minute.</li>
           <li>Not there? Check your spam or promotions folder.</li>
         </ul>
-        <div id="sent-msg" class="auth-msg" role="status" hidden></div>
-        <button type="button" class="auth-btn ghost" id="resend" disabled>Resend link</button>
-        <button type="button" class="auth-link" id="change-email">Use a different email</button>
+        <div id="confirm-msg" class="auth-msg" role="status" hidden></div>
+        <button type="button" class="auth-btn ghost" id="confirm-resend" disabled>Resend email</button>
+        <button type="button" class="auth-link" id="confirm-back">Back to sign in</button>
+      </section>
+
+      <!-- forgot password -->
+      <section id="step-forgot" hidden>
+        <h1>Reset your password</h1>
+        <p class="auth-sub">Enter your account's email and we'll send you a link to choose a new password.</p>
+        <form id="forgot-form" novalidate>
+          <label for="fp-email" class="auth-label">Email address</label>
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input id="fp-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          </div>
+          <div id="forgot-msg" class="auth-msg" role="alert" hidden></div>
+          <button type="submit" class="auth-btn" id="forgot-btn"><span class="spinner" aria-hidden="true"></span><span class="label">Email me a reset link</span></button>
+        </form>
+        <button type="button" class="auth-link" id="forgot-back">Back to sign in</button>
+      </section>
+
+      <!-- choose a new password (after clicking the reset link) -->
+      <section id="step-reset" hidden>
+        <h1>Choose a new password</h1>
+        <p class="auth-sub">For <strong id="reset-who"></strong></p>
+        <form id="reset-form" novalidate>
+          <label for="rp-pass" class="auth-label">New password</label>
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="rp-pass" type="password" autocomplete="new-password" required placeholder="At least 8 characters, a letter and a number">
+            <button type="button" class="pw-toggle" aria-label="Show password" data-for="rp-pass">Show</button>
+          </div>
+          <div id="reset-msg" class="auth-msg" role="alert" hidden></div>
+          <button type="submit" class="auth-btn" id="reset-btn"><span class="spinner" aria-hidden="true"></span><span class="label">Save new password</span></button>
+        </form>
+      </section>
+
+      <!-- redirecting -->
+      <section id="step-go" hidden>
+        <div class="state-icon ok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h1>You're signed in</h1>
+        <p class="auth-sub">Taking you to your check…</p>
       </section>
     </div>
 
@@ -144,84 +213,166 @@
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
-  const steps = ["auth-off", "signed-in", "step-email", "step-sent"];
-  const go = (id) => steps.forEach((s) => { $(s).hidden = s !== id; });
+  const steps = ["auth-off", "step-signin", "step-signup", "step-confirm", "step-forgot", "step-reset", "step-go"];
+  function go(id) {
+    steps.forEach((s) => { $(s).hidden = s !== id; });
+    $("tabs").hidden = !(id === "step-signin" || id === "step-signup");
+    $("tab-signin").setAttribute("aria-selected", id === "step-signin");
+    $("tab-signup").setAttribute("aria-selected", id === "step-signup");
+    document.querySelectorAll(".auth-msg").forEach((m) => { m.hidden = true; });
+  }
 
   if (!Auth.enabled) { go("auth-off"); return; }
-  $("to-history").href = Auth.page("history");
 
-  function render(user) {
-    if (user) { $("who").textContent = user.email; go("signed-in"); }
-    else if ($("step-sent").hidden) go("step-email");
+  const params = new URLSearchParams(location.search);
+  const next = ["check", "history"].includes(params.get("next")) ? params.get("next") : "check";
+  const mode = params.get("mode");
+  const here = (extra) => { const u = new URL(Auth.page("login"), location.href); u.search = extra; return u.href; };
+  const confirmUrl = here("next=" + next);
+  const resetUrl = here("mode=reset");
+
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const rules = (p) => ({ len: p.length >= 8, letter: /[A-Za-z]/.test(p), num: /\d/.test(p) });
+  const strong = (p) => Object.values(rules(p)).every(Boolean);
+  function say(el, text, kind) { el.textContent = text; el.className = "auth-msg " + (kind || "err"); el.hidden = !text; }
+  async function busy(btn, fn) {
+    btn.classList.add("loading"); btn.disabled = true;
+    try { return await fn(); } finally { btn.classList.remove("loading"); btn.disabled = false; }
   }
-  render(await Auth.ready);
-  document.addEventListener("auth-change", (e) => render(e.detail));
+  function friendly(error) {
+    const m = (error && error.message) || "";
+    if (/invalid login/i.test(m)) return "That email and password don't match. Check them and try again.";
+    if (/rate|too many|seconds/i.test(m)) return "Too many attempts. Please wait a minute and try again.";
+    if (/password/i.test(m) && /(weak|short|least|characters)/i.test(m)) return "Please choose a stronger password: at least 8 characters with a letter and a number.";
+    return m || "Something went wrong. Please try again.";
+  }
+  function leave() { go("step-go"); setTimeout(() => location.replace(Auth.page(next)), 600); }
 
-  function say(el, text, kind) { el.textContent = text; el.className = "auth-msg " + kind; el.hidden = !text; }
+  // Show / hide password buttons
+  document.querySelectorAll(".pw-toggle").forEach((b) => b.addEventListener("click", () => {
+    const input = $(b.dataset.for), show = input.type === "password";
+    input.type = show ? "text" : "password";
+    b.textContent = show ? "Hide" : "Show";
+    b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  }));
 
-  let lastEmail = "", timer = null;
-  function cooldown(seconds) {
-    const btn = $("resend");
+  // Password strength meter
+  $("su-pass").addEventListener("input", () => {
+    const r = rules($("su-pass").value), score = Object.values(r).filter(Boolean).length + ($("su-pass").value.length >= 12 ? 1 : 0);
+    document.querySelectorAll(".pw-rules li").forEach((li) => li.classList.toggle("met", r[li.dataset.rule]));
+    document.querySelector(".pw-meter").dataset.score = $("su-pass").value ? score : 0;
+  });
+
+  // Navigation between steps
+  $("tab-signin").onclick = $("to-signin").onclick = $("confirm-back").onclick = $("forgot-back").onclick = () => { go("step-signin"); $("si-email").focus(); };
+  $("tab-signup").onclick = $("to-signup").onclick = () => { go("step-signup"); $("su-email").focus(); };
+  $("to-forgot").onclick = () => { $("fp-email").value = $("si-email").value; go("step-forgot"); $("fp-email").focus(); };
+
+  // Resend confirmation with a cooldown
+  let pendingEmail = "", timer = null;
+  function cooldown(btn, label, seconds) {
     clearInterval(timer);
     let left = seconds;
-    btn.disabled = true;
-    btn.textContent = "Resend link in " + left + "s";
+    btn.disabled = true; btn.textContent = label + " in " + left + "s";
     timer = setInterval(() => {
       left -= 1;
-      if (left <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = "Resend link"; }
-      else btn.textContent = "Resend link in " + left + "s";
+      if (left <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = label; }
+      else btn.textContent = label + " in " + left + "s";
     }, 1000);
   }
-
-  async function send(email) {
-    const { error } = await Auth.client.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: new URL(Auth.page("history"), location.href).href },
-    });
-    if (!error) return null;
-    return /rate|seconds|too many/i.test(error.message)
-      ? "Too many sign-in emails were requested. Please wait a minute and try again."
-      : "We couldn't send the link: " + error.message;
+  async function resend(email) {
+    return Auth.client.auth.resend({ type: "signup", email, options: { emailRedirectTo: confirmUrl } });
   }
+  function showConfirm(email) {
+    pendingEmail = email;
+    $("confirm-to").textContent = email;
+    go("step-confirm");
+    cooldown($("confirm-resend"), "Resend email", 60);
+  }
+  $("confirm-resend").addEventListener("click", async () => {
+    $("confirm-resend").disabled = true;
+    const { error } = await resend(pendingEmail);
+    if (error) { say($("confirm-msg"), friendly(error)); $("confirm-resend").disabled = false; return; }
+    say($("confirm-msg"), "A new confirmation email is on its way.", "ok");
+    cooldown($("confirm-resend"), "Resend email", 60);
+  });
 
-  $("email").addEventListener("input", () => { $("email").removeAttribute("aria-invalid"); say($("login-msg"), "", ""); });
-
-  $("login-form").addEventListener("submit", async (e) => {
+  // ---- Sign in ----
+  $("signin-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = $("email").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      $("email").setAttribute("aria-invalid", "true");
-      say($("login-msg"), "Please enter a valid email address.", "err");
-      $("email").focus();
+    const email = $("si-email").value.trim(), password = $("si-pass").value;
+    $("signin-resend").hidden = true;
+    if (!EMAIL.test(email)) return say($("signin-msg"), "Please enter a valid email address.");
+    if (!password) return say($("signin-msg"), "Please enter your password.");
+    const { data, error } = await busy($("signin-btn"), () => Auth.client.auth.signInWithPassword({ email, password }));
+    if (error) {
+      if (/not confirmed/i.test(error.message)) {
+        pendingEmail = email;
+        say($("signin-msg"), "Please confirm your email first. Click the link we sent you when you created your account.");
+        $("signin-resend").hidden = false;
+      } else say($("signin-msg"), friendly(error));
       return;
     }
-    if (!$("agree").checked) { say($("login-msg"), "Please tick the box to agree before continuing.", "err"); return; }
-    const btn = $("send");
-    btn.classList.add("loading"); btn.disabled = true;
-    const err = await send(email);
-    btn.classList.remove("loading"); btn.disabled = false;
-    if (err) { say($("login-msg"), err, "err"); return; }
-    lastEmail = email;
-    $("sent-to").textContent = email;
-    say($("sent-msg"), "", "");
-    go("step-sent");
-    cooldown(60);
+    if (data.session) leave();
+  });
+  $("signin-resend").addEventListener("click", async () => {
+    const { error } = await resend(pendingEmail);
+    if (error) return say($("signin-msg"), friendly(error));
+    showConfirm(pendingEmail);
   });
 
-  $("resend").addEventListener("click", async () => {
-    $("resend").disabled = true;
-    const err = await send(lastEmail);
-    if (err) { say($("sent-msg"), err, "err"); $("resend").disabled = false; return; }
-    say($("sent-msg"), "A new link is on its way.", "ok");
-    cooldown(60);
+  // ---- Create account ----
+  $("signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("su-email").value.trim(), password = $("su-pass").value, msg = $("signup-msg");
+    if (!EMAIL.test(email)) return say(msg, "Please enter a valid email address.");
+    if (!strong(password)) return say(msg, "Your password needs at least 8 characters, including a letter and a number.");
+    if (password !== $("su-pass2").value) return say(msg, "The two passwords don't match.");
+    if (!$("agree").checked) return say(msg, "Please tick the box to agree before continuing.");
+    const { data, error } = await busy($("signup-btn"), () =>
+      Auth.client.auth.signUp({ email, password, options: { emailRedirectTo: confirmUrl } }));
+    if (error) {
+      if (/already/i.test(error.message)) return say(msg, "An account with this email already exists. Please sign in instead.");
+      return say(msg, friendly(error));
+    }
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0)
+      return say(msg, "An account with this email already exists. Please sign in instead.");
+    if (data.session) return leave();
+    showConfirm(email);
   });
 
-  $("change-email").addEventListener("click", () => {
-    clearInterval(timer);
-    go("step-email");
-    $("email").focus();
-    $("email").select();
+  // ---- Forgot password ----
+  $("forgot-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("fp-email").value.trim(), msg = $("forgot-msg");
+    if (!EMAIL.test(email)) return say(msg, "Please enter a valid email address.");
+    const { error } = await busy($("forgot-btn"), () => Auth.client.auth.resetPasswordForEmail(email, { redirectTo: resetUrl }));
+    if (error) return say(msg, friendly(error));
+    say(msg, "If an account exists for " + email + ", a reset link is on its way. Open it on this device.", "ok");
   });
+
+  // ---- New password (from reset link) ----
+  $("reset-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const password = $("rp-pass").value, msg = $("reset-msg");
+    if (!strong(password)) return say(msg, "Your password needs at least 8 characters, including a letter and a number.");
+    const { error } = await busy($("reset-btn"), () => Auth.client.auth.updateUser({ password }));
+    if (error) return say(msg, friendly(error));
+    leave();
+  });
+
+  // ---- Initial state ----
+  const user = await Auth.ready;
+  if (mode === "reset") {
+    if (user) { $("reset-who").textContent = user.email; go("step-reset"); }
+    else { go("step-forgot"); say($("forgot-msg"), "That reset link has expired or was already used. Request a new one below."); }
+    return;
+  }
+  if (user) return leave();
+  const err = new URLSearchParams(location.hash.slice(1)).get("error_description");
+  if (mode === "signup") go("step-signup"); else go("step-signin");
+  if (err) say($("signin-msg"), err.replace(/\+/g, " ") + ". Please try again.");
+  else if (params.get("next") === "check") $("signin-sub").textContent = "Please sign in or create a free account to check your risk.";
 })();
 </script>
 </body>
